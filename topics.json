@@ -1,0 +1,8 @@
+{
+  "reader_profile": "A reader who cares about Colombian politics and government, Gustavo Petro's administration, domestic policy changes, economic decisions affecting Colombia, and regional Latin American affairs",
+  "categories": ["general", "politics"],
+  "keywords": ["Colombia government", "Gustavo Petro", "Colombia economy", "Latin America politics"],
+  "sources": ["reuters", "bbc-news"],
+  "max_articles_per_topic": 5,
+  "final_stories_to_send": 6
+}

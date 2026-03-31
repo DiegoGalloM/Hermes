@@ -28,19 +28,3 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python main.py
-```
-
----
-
-A few things worth understanding in this file:
-
-- **`cron: '0 13 * * *'`** — GitHub Actions runs on UTC. Mexico City is UTC-6, so 7am local = 1pm UTC
-- **`workflow_dispatch`** — adds a manual trigger button on GitHub so you can run it on demand without waiting for 7am
-- **`runs-on: ubuntu-latest`** — this is why the emoji encoding issue won't happen in production, Linux uses UTF-8 by default
-- **`secrets.ANTHROPIC_API_KEY`** — this is how Actions pulls in the repository secrets you just added
-
----
-
-Once you've created the file, commit and push it via GitHub Desktop with the message:
-```
-Add GitHub Actions workflow for daily digest

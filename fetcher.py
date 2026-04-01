@@ -27,30 +27,62 @@ def load_topics():
 
 def fetch_by_category(category, max_articles):
     """Fetch top headlines for a given category."""
-    url = "https://newsapi.org/v2/top-headlines"
-    params = {
-        "category": category,
-        "language": "en",
-        "pageSize": max_articles,
-        "apiKey": NEWS_API_KEY
-    }
-    response = requests.get(url, params=params)
-    data = response.json()
-    return data.get("articles", [])
+    try:
+        url = "https://newsapi.org/v2/top-headlines"
+        params = {
+            "category": category,
+            "language": "en",
+            "pageSize": max_articles,
+            "apiKey": NEWS_API_KEY
+        }
+        response = requests.get(url, params=params, timeout=10)
+        data = response.json()
+
+        if data.get("status") == "error":
+            code = data.get("code", "unknown")
+            if code == "apiKeyInvalid":
+                raise RuntimeError("AUTH: NewsAPI key is invalid. Check your .env and GitHub secrets.")
+            elif code == "rateLimited":
+                raise RuntimeError("RATE_LIMIT: NewsAPI rate limit hit. Will retry tomorrow automatically.")
+            else:
+                raise RuntimeError(f"NEWSAPI_ERROR: {data.get('message', 'Unknown error')}")
+
+        return data.get("articles", [])
+
+    except requests.exceptions.ConnectionError:
+        raise RuntimeError("CONNECTION: Could not reach NewsAPI. Check network connectivity.")
+    except requests.exceptions.Timeout:
+        raise RuntimeError("TIMEOUT: NewsAPI did not respond in time. Will retry tomorrow.")
 
 def fetch_by_keyword(keyword, max_articles):
     """Fetch articles matching a specific keyword."""
-    url = "https://newsapi.org/v2/everything"
-    params = {
-        "q": keyword,
-        "language": "en",
-        "sortBy": "publishedAt",
-        "pageSize": max_articles,
-        "apiKey": NEWS_API_KEY
-    }
-    response = requests.get(url, params=params)
-    data = response.json()
-    return data.get("articles", [])
+    try:
+        url = "https://newsapi.org/v2/everything"
+        params = {
+            "q": keyword,
+            "language": "en",
+            "sortBy": "publishedAt",
+            "pageSize": max_articles,
+            "apiKey": NEWS_API_KEY
+        }
+        response = requests.get(url, params=params, timeout=10)
+        data = response.json()
+
+        if data.get("status") == "error":
+            code = data.get("code", "unknown")
+            if code == "apiKeyInvalid":
+                raise RuntimeError("AUTH: NewsAPI key is invalid. Check your .env and GitHub secrets.")
+            elif code == "rateLimited":
+                raise RuntimeError("RATE_LIMIT: NewsAPI rate limit hit. Will retry tomorrow automatically.")
+            else:
+                raise RuntimeError(f"NEWSAPI_ERROR: {data.get('message', 'Unknown error')}")
+
+        return data.get("articles", [])
+
+    except requests.exceptions.ConnectionError:
+        raise RuntimeError("CONNECTION: Could not reach NewsAPI. Check network connectivity.")
+    except requests.exceptions.Timeout:
+        raise RuntimeError("TIMEOUT: NewsAPI did not respond in time. Will retry tomorrow.")
 
 def clean_article(article):
     """Extract only the fields we care about from each article."""

@@ -16,7 +16,7 @@ def send_message(text):
         "parse_mode": "Markdown",
         "disable_web_page_preview": True
     }
-    response = requests.post(url, json=payload)
+    response = requests.post(url, json=payload, timeout = 10)
     return response.json()
 
 def format_digest(digest):

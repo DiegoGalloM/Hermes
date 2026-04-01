@@ -2,10 +2,23 @@ import requests
 import json
 import os
 from dotenv import load_dotenv
+from datetime import date
 
 # Load your API keys from .env
 load_dotenv()
 NEWS_API_KEY = os.getenv("NEWSAPI_KEY")
+
+
+
+def get_todays_profile():
+    """Calculate which profile to use based on days since start date."""
+    topics = load_topics()
+    start = date.fromisoformat(topics["start_date"])
+    days_elapsed = (date.today() - start).days
+    profile_index = days_elapsed % len(topics["profiles"])
+    profile = topics["profiles"][profile_index]
+    print(f"📋 Today's profile: {profile['name']} (Profile {profile_index + 1})")
+    return profile
 
 def load_topics():
     """Read the topics configuration file."""
@@ -49,16 +62,15 @@ def clean_article(article):
         "publishedAt": article.get("publishedAt", "")
     }
 
-def fetch_all_articles():
-    """Main function — fetch articles from all topics."""
-    topics = load_topics()
+def fetch_all_articles(profile):
+    """Main function — fetch articles from selected profile."""
     all_articles = []
     seen_urls = set()  # Avoid duplicates
 
     # Fetch by category
-    for category in topics["categories"]:
+    for category in profile["categories"]:
         print(f"Fetching category: {category}")
-        articles = fetch_by_category(category, topics["max_articles_per_topic"])
+        articles = fetch_by_category(category, profile["max_articles_per_topic"])
         for article in articles:
             url = article.get("url", "")
             if url and url not in seen_urls:
@@ -66,9 +78,9 @@ def fetch_all_articles():
                 all_articles.append(clean_article(article))
 
     # Fetch by keyword
-    for keyword in topics["keywords"]:
+    for keyword in profile["keywords"]:
         print(f"Fetching keyword: {keyword}")
-        articles = fetch_by_keyword(keyword, topics["max_articles_per_topic"])
+        articles = fetch_by_keyword(keyword, profile["max_articles_per_topic"])
         for article in articles:
             url = article.get("url", "")
             if url and url not in seen_urls:

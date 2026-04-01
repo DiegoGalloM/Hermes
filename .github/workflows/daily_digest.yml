@@ -2,7 +2,7 @@ name: Hermes Daily Digest
 
 on:
   schedule:
-    - cron: '0 13 * * *'  # 7am Mexico City time (UTC-6)
+    - cron: '0 12 * * *'  # 7am Mexico City time (UTC-6)
   workflow_dispatch:        # allows manual trigger from GitHub
 
 jobs:

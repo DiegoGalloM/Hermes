@@ -1,8 +1,32 @@
 {
-  "reader_profile": "A reader who cares about Colombian politics and government, Gustavo Petro's administration, domestic policy changes, economic decisions affecting Colombia, and regional Latin American affairs",
-  "categories": ["general", "politics"],
-  "keywords": ["Colombia government", "Gustavo Petro", "Colombia economy", "Latin America politics"],
-  "sources": ["reuters", "bbc-news"],
-  "max_articles_per_topic": 5,
-  "final_stories_to_send": 6
+  "profiles": [
+    {
+      "name": "Global Geopolitics & Tensions",
+      "reader_profile": "A reader who cares about global news and world affairs, geopolitics, international relations, global tensions, conflicts, diplomacy, and their economic consequences",
+      "categories": ["general", "politics"],
+      "keywords": ["geopolitics", "global tensions", "international relations", "diplomacy", "conflict"],
+      "sources": ["bbc-news", "reuters", "al-jazeera-english"],
+      "max_articles_per_topic": 5,
+      "final_stories_to_send": 6
+    },
+    {
+      "name": "Technology, Science & AI",
+      "reader_profile": "A reader who cares about technology, artificial intelligence, scientific discoveries, lab breakthroughs, space exploration, and the impact of tech on society",
+      "categories": ["technology", "science"],
+      "keywords": ["artificial intelligence", "machine learning", "scientific discovery", "space exploration", "tech industry"],
+      "sources": ["the-verge", "wired", "ars-technica"],
+      "max_articles_per_topic": 5,
+      "final_stories_to_send": 6
+    },
+    {
+      "name": "Colombia & Latin America",
+      "reader_profile": "A reader who cares about Colombian politics and government, Gustavo Petro's administration, domestic policy changes, economic decisions affecting Colombia, and regional Latin American affairs",
+      "categories": ["general", "politics"],
+      "keywords": ["Colombia government", "Gustavo Petro", "Colombia economy", "Latin America politics"],
+      "sources": ["reuters", "bbc-news"],
+      "max_articles_per_topic": 5,
+      "final_stories_to_send": 6
+    }
+  ],
+  "start_date": "2026-04-01"
 }

@@ -5,7 +5,9 @@ A Python pipeline that collects the day's news, asks Claude to pick and summariz
 I built it to stop scrolling through headlines, and to learn how to put an LLM inside a program that runs on its own.
 
 > **Status:** working, but paused. The daily run is currently off.
-
+<p align="center">
+  <img src="digest.png" width="380" alt="A Hermes digest in Telegram: a summary of a Curiosity rover story with its source link">
+</p>
 ## How it works
 
 ```
